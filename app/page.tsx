@@ -9,6 +9,7 @@ import {
 import {
   getFeaturedProjects,
   getHeroExperience,
+  getSkillGroups,
   loadResumeData,
 } from "@/lib/profile";
 
@@ -31,10 +32,13 @@ export default function Page() {
       ? `${heroExperience.role} experience at ${heroExperience.company}, paired with ${education.degree} from ${education.institution}. Comfortable moving between quantitative research, backend systems, and automation.`
       : `${education.degree} from ${education.institution}. Comfortable moving between quantitative research, backend systems, and automation.`);
   const primaryAward = awards[0];
+  const heroLanguages =
+    getSkillGroups(skills).find((group) => group.label.toLowerCase() === "languages")?.items ??
+    skills.programmingLanguages;
   const heroHighlights = [
     `${education.degree} @ ${education.institution}`,
     [primaryAward?.text, primaryAward?.link?.label, primaryAward?.suffix].filter(Boolean).join(" "),
-    skills.programmingLanguages.slice(0, 3).join(" · "),
+    heroLanguages.slice(0, 3).join(" · "),
   ].filter(Boolean);
 
   return (
