@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "test": "node --test --experimental-strip-types tests/profile.test.ts",
+    "test": "tsc tests/profile.test.ts --module node16 --target es2022 --strict --skipLibCheck --outDir build && node --test build/tests/profile.test.js",
     "start": "next start",
     "lint": "next lint"
   },

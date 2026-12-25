@@ -7,7 +7,7 @@ import {
   type Experience,
   type Project,
   type ResumeData,
-} from "../lib/profile.ts";
+} from "../lib/profile";
 
 const makeProject = (name: string): Project => ({
   name,
