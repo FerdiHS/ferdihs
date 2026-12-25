@@ -4,6 +4,8 @@ import test from "node:test";
 import {
   formatPeriod,
   getFeaturedProjects,
+  getSkillGroups,
+  loadResumeData,
   type Project,
   type ResumeData,
 } from "../lib/profile";
@@ -48,6 +50,26 @@ test("formatPeriod distinguishes current, missing and historical dates", () => {
   assert.equal(formatPeriod(undefined, "Jun 2022"), "Jun 2022");
   assert.equal(formatPeriod("Jun 2022", "Jun 2022"), "Jun 2022");
   assert.equal(formatPeriod("Jun 2025", "Aug 2025"), "Jun 2025 – Aug 2025");
+});
+
+test("skills prefer usable groups and fall back to the legacy lists", () => {
+  const legacy = { programmingLanguages: [" Go "], frameworks: ["React"] };
+  const blank = { label: "Unused", items: [" "] };
+  const group = { label: " Tools ", items: [" Git ", ""] };
+
+  assert.deepEqual(getSkillGroups({ ...legacy, groups: [blank, group] }), [
+    { label: "Tools", items: ["Git"] },
+  ]);
+  assert.deepEqual(getSkillGroups({ ...legacy, groups: [blank] }), [
+    { label: "Programming Languages", items: ["Go"] },
+    { label: "Frameworks & Tooling", items: ["React"] },
+  ]);
+});
+
+test("the published skill groups and legacy fields list the same skills", () => {
+  const { skills } = loadResumeData();
+  const grouped = skills.groups?.flatMap((group) => group.items);
+  assert.deepEqual(new Set(grouped), new Set([...skills.programmingLanguages, ...skills.frameworks]));
 });
 
 test("featured projects keep the first two distinct names and validate the entire list", () => {
