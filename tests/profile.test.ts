@@ -3,8 +3,6 @@ import test from "node:test";
 
 import {
   getFeaturedProjects,
-  getHeroExperience,
-  type Experience,
   type Project,
   type ResumeData,
 } from "../lib/profile";
@@ -13,15 +11,6 @@ const makeProject = (name: string): Project => ({
   name,
   stack: `${name} stack`,
   bullets: [`${name} bullet`],
-});
-
-const makeExperience = (company: string, start: string, end?: string, current = false): Experience => ({
-  company,
-  role: `${company} role`,
-  start,
-  end,
-  current,
-  bullets: [`${company} bullet`],
 });
 
 const makeResumeData = (overrides: Partial<ResumeData> = {}): ResumeData => ({
@@ -83,13 +72,4 @@ test("getFeaturedProjects validates configured projects and falls back only when
       ),
     /Unknown featured project: OctoState/,
   );
-});
-
-test("getHeroExperience prefers current roles and otherwise keeps array order", () => {
-  const older = makeExperience("Older", "Jan 2024", "Mar 2024");
-  const newer = makeExperience("Newer", "Apr 2024", "Jun 2024");
-  const current = makeExperience("Current", "Jul 2024", undefined, true);
-
-  assert.equal(getHeroExperience([older, newer]), older);
-  assert.equal(getHeroExperience([older, current, newer]), current);
 });

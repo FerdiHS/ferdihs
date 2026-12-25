@@ -91,9 +91,6 @@ export const formatPeriod = (start?: string, end?: string, current = false) => {
   return `${start} – ${end}`;
 };
 
-export const getHeroExperience = (experience: Experience[]) =>
-  experience.find((item) => item.current) ?? experience[0];
-
 export const getFeaturedProjects = (data: ResumeData) => {
   const configuredProjects =
     data.homepage?.featuredProjects?.map((name) => name.trim()).filter(Boolean) ?? [];
