@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "postbuild": "node --test tests/export.test.cjs",
     "test": "tsc tests/profile.test.ts --module node16 --target es2022 --strict --skipLibCheck --outDir build && node --test build/tests/profile.test.js",
     "start": "python3 -m http.server 3000 --bind 127.0.0.1 --directory out",
     "lint": "next lint"
