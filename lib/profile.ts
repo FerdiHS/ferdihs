@@ -1,0 +1,145 @@
+import fs from "fs";
+import path from "path";
+
+export type Link = {
+  label: string;
+  url: string;
+};
+
+export type Contact = {
+  name: string;
+  linkedin: Link;
+  github: Link;
+};
+
+export type Education = {
+  institution: string;
+  degree: string;
+  relevantCourses: string[];
+  start?: string;
+  end?: string;
+};
+
+export type Experience = {
+  company: string;
+  role: string;
+  start?: string;
+  end?: string;
+  bullets: string[];
+  current?: boolean;
+};
+
+export type Project = {
+  /** Optional decorative cover in public/ for a featured project. */
+  cover?: string;
+  name: string;
+  stack: string;
+  start?: string;
+  end?: string;
+  bullets: string[];
+  links?: Link[];
+  current?: boolean;
+};
+
+export type SkillGroup = {
+  label: string;
+  items: string[];
+};
+
+export type Skills = {
+  programmingLanguages: string[];
+  frameworks: string[];
+  groups?: SkillGroup[];
+};
+
+export type Award = {
+  text: string;
+  link?: Link;
+  location?: string;
+  time?: string;
+  suffix?: string;
+};
+
+export type HomepageConfig = {
+  headline?: string;
+  summary?: string;
+  featuredProjects?: string[];
+};
+
+export type ResumeData = {
+  contact: Contact;
+  education: Education;
+  experience: Experience[];
+  projects: Project[];
+  skills: Skills;
+  awards: Award[];
+  homepage?: HomepageConfig;
+};
+
+export const loadResumeData = (): ResumeData => {
+  const filePath = path.join(process.cwd(), "public", "profile.json");
+  const jsonContent = fs.readFileSync(filePath, "utf8");
+  return JSON.parse(jsonContent) as ResumeData;
+};
+
+export const formatPeriod = (start?: string, end?: string, current = false) => {
+  if (current) return start ? `${start} – now` : "now";
+  if (!start) return end ?? "";
+  if (!end || start === end) return start;
+  return `${start} – ${end}`;
+};
+
+export const getFeaturedProjects = (data: ResumeData) => {
+  const configuredProjects =
+    data.homepage?.featuredProjects?.map((name) => name.trim()).filter(Boolean) ?? [];
+
+  if (configuredProjects.length === 0) {
+    return data.projects.slice(0, 2);
+  }
+
+  const byName = new Map(data.projects.map((project) => [project.name, project]));
+  const featuredProjects = [...new Set(configuredProjects)].map((projectName) => {
+    const project = byName.get(projectName);
+    if (!project) {
+      throw new Error(`Unknown featured project: ${projectName}`);
+    }
+    return project;
+  });
+
+  return featuredProjects.slice(0, 2);
+};
+
+const sanitizeSkillGroup = (group: SkillGroup): SkillGroup | null => {
+  const label = group.label.trim();
+  const items = group.items.map((item) => item.trim()).filter(Boolean);
+
+  if (!label || items.length === 0) {
+    return null;
+  }
+
+  return { label, items };
+};
+
+export const getSkillGroups = (skills: Skills) => {
+  const configuredGroups =
+    skills.groups
+      ?.map(sanitizeSkillGroup)
+      .filter((group): group is SkillGroup => Boolean(group)) ?? [];
+
+  if (configuredGroups.length > 0) {
+    return configuredGroups;
+  }
+
+  return [
+    {
+      label: "Programming Languages",
+      items: skills.programmingLanguages,
+    },
+    {
+      label: "Frameworks & Tooling",
+      items: skills.frameworks,
+    },
+  ]
+    .map(sanitizeSkillGroup)
+    .filter((group): group is SkillGroup => Boolean(group));
+};

@@ -12,7 +12,7 @@
 ---
 
 ## About
-- 🎓 Computer Science undergrad @ **National University of Singapore**
+- 🎓 Computer Science graduate from the **National University of Singapore**
 - 💼 Past Internships: **GIC** & **Pinnacle Investment Indonesia**
 
 
