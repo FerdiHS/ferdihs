@@ -30,6 +30,8 @@ export type Experience = {
 };
 
 export type Project = {
+  /** Optional decorative cover in public/ for a featured project. */
+  cover?: string;
   name: string;
   stack: string;
   start?: string;

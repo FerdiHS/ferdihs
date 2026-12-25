@@ -11,8 +11,8 @@
     }
   },
   "homepage": {
-    "headline": "Building reliable systems across quantitative research, backend systems, and developer workflows.",
-    "summary": "Computer Science graduate from the National University of Singapore with a second major in Mathematics, and internship experience spanning quantitative development, backend systems, and automation.",
+    "headline": "I build backend systems, quantitative research software, and developer tools.",
+    "summary": "I’m a Computer Science graduate from NUS with a second major in Mathematics. I interned at Pinnacle Investment Indonesia and GIC.",
     "featuredProjects": [
       "Octostate",
       "Artium"
@@ -39,10 +39,10 @@
       "start": "Jun 2025",
       "end": "Aug 2025",
       "bullets": [
-        "Cut backtest wall-time by 70% via parallelization (joblib, multiprocessing) and generalized the backtest engine to support diverse strategies via pluggable Signal/Risk/Execution interfaces.",
-        "Co-designed event-driven alpha with 5% CAGR in 3-year walk-forward backtests (Indonesian Market / IDX).",
-        "Built a WebSocket market-data aggregator to compute streaming research statistics.",
-        "Ingested multi-format PDF tables with off-the-shelf parsers and standardized them into clean, join-ready datasets."
+        "Cut backtest time by 70% using joblib and multiprocessing. Made signal, risk, and execution models interchangeable across strategies.",
+        "Co-designed an event-driven strategy that achieved 5% CAGR in three-year walk-forward backtests on the Indonesia Stock Exchange.",
+        "Built a WebSocket aggregator to compute research statistics from streaming market data.",
+        "Extracted tables from PDFs in multiple formats and standardized the data for joins."
       ]
     },
     {
@@ -51,11 +51,10 @@
       "start": "May 2024",
       "end": "Jan 2025",
       "bullets": [
-        "Designed and implemented a distributed database query system for 200+ consumers.",
-        "Developed an asynchronous application using FastAPI with a custom request queuing mechanism.",
-        "Built Tableau Workbook Auto Deployment process with GitHub Actions for 500+ users.",
-        "Automated database configuration updates with GitHub Action workflows.",
-        "Created Tableau Web Data Connector for advanced data analysis and reporting."
+        "Designed and built a distributed database query system for 200+ consumers.",
+        "Built an asynchronous FastAPI application with a custom request queue.",
+        "Automated Tableau workbook deployment for 500+ users and database configuration updates with GitHub Actions.",
+        "Created a Tableau Web Data Connector for analysis and reporting."
       ]
     },
     {
@@ -105,9 +104,10 @@
       "stack": "C++20, Go, Unix Sockets",
       "start": "Mar 2025",
       "bullets": [
-        "Built concurrent C++20 and Go limit-order matching engines supporting Unix-socket client ingestion, per-instrument order books, buy/sell/cancel commands, and add/execute/cancel output semantics.",
-        "Implemented price-time priority matching with FIFO tie-breaking, partial/full fills, multi-order execution, residual booking, resting-price trades, and execution IDs.",
-        "Designed concurrent order processing using per-instrument sharding, fine-grained synchronization in C++, and goroutine/channel-based routing in Go; verified correctness with grader fixtures and multi-client stress inputs."
+        "C++20 and Go engines that match orders by price and arrival time across concurrent clients.",
+        "Each instrument has its own order book. Unix sockets carry buy, sell, and cancel commands, with add, execute, and cancel events as output.",
+        "The engines handle full and partial fills, trades across multiple orders, and residual orders. Trades use the resting price and receive execution IDs.",
+        "Used per-instrument sharding with fine-grained synchronization in C++ and goroutines and channels in Go. Tested both engines with grader fixtures and multi-client stress tests."
       ]
     },
     {
@@ -116,9 +116,9 @@
       "start": "Sep 2024",
       "end": "Sep 2025",
       "bullets": [
-        "Built and improved the NUANSA public website and ticketing platform, covering config-driven pages, content updates, and admin workflows.",
+        "A public website and ticketing system with transactional seat reservations to prevent double-booking.",
         "Shipped CI/CD with GitHub Actions and Vercel to automate tests and preview/live deployments.",
-        "Hardened ticket reservation reliability with transaction-based concurrency handling and seat-isolation checks to prevent double-booking.",
+        "Built configuration-driven pages and admin workflows for content updates. Used transactions and seat isolation checks to handle concurrent reservations.",
         "Implemented customer creation, seat-based check-in, incremental caching, and login/email handling for the ticketing flow."
       ],
       "links": [
@@ -142,16 +142,17 @@
       "start": "May 2026",
       "current": true,
       "bullets": [
-        "Built a Go CLI to manage GitHub organization state declaratively across repositories, teams, users, topics, and organization settings.",
-        "Implemented config-driven validation, sync, plan/apply, audit, and drift-detection workflows.",
-        "Added GitHub Actions support to run repository state checks and automation workflows from version-controlled configuration."
+        "A Go CLI that checks GitHub organizations for configuration drift and previews changes before applying them.",
+        "Built validation and sync workflows for repositories, teams, users, topics, and organization settings defined in version control.",
+        "Added organization audits and automated repository checks with GitHub Actions."
       ],
       "links": [
         {
           "label": "GitHub",
           "url": "https://github.com/orang-gaboets/octostate"
         }
-      ]
+      ],
+      "cover": "/octostate.webp"
     },
     {
       "name": "Artium",
@@ -159,9 +160,9 @@
       "start": "Jan 2026",
       "end": "Feb 2026",
       "bullets": [
-        "Built auction app with Go + Postgres + Next.js, including listings, lifecycle (draft-active-ended), and bidding.",
-        "Added image uploads via Cloudflare R2 signed URLs (direct client upload, backend-controlled access).",
-        "Dockerized backend + DB; CI/CD with GitHub Actions to deploy on GCE; frontend on Vercel."
+        "An auction platform for listing items, placing bids, and managing auctions from draft to close.",
+        "Clients upload images directly to Cloudflare R2 using signed URLs issued by the backend.",
+        "Containerized the Go backend and PostgreSQL database with Docker. GitHub Actions deploys them to Google Compute Engine, while Vercel hosts the Next.js frontend."
       ],
       "links": [
         {
@@ -172,7 +173,8 @@
           "label": "GitHub",
           "url": "https://github.com/freebies-warrior/artium"
         }
-      ]
+      ],
+      "cover": "/artium.webp"
     },
     {
       "name": "PINUS STUDY",
@@ -180,8 +182,8 @@
       "start": "Dec 2023",
       "end": "Jul 2024",
       "bullets": [
-        "Led a team to build a forum for Indonesian NUS undergrads, with 100+ users collaborating on coursework.",
-        "Optimized database performance with advanced SQL procedures, reducing query time by more than 50%.",
+        "A coursework forum for 100+ Indonesian NUS students. SQL optimizations cut query time by more than 50%.",
+        "Led the development team and optimized database queries with SQL procedures.",
         "Designed and built backend features such as email verification, bookmarking, and password recovery.",
         "Created a custom automation script for DB initialization, reducing setup time significantly."
       ],
@@ -202,9 +204,9 @@
       "start": "May 2023",
       "end": "Aug 2023",
       "bullets": [
-        "Co-developed a fantasy football platform with social media features.",
+        "Co-developed a fantasy football platform with social features.",
         "Deployed a backend using NodeJS/ExpressJS with a MySQL DB.",
-        "Integrated the FPL API, automating real-time data updates for a seamless UX."
+        "Integrated the FPL API to automate real-time data updates."
       ],
       "links": [
         {
