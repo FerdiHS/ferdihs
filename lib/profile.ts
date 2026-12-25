@@ -83,9 +83,7 @@ export const loadResumeData = (): ResumeData => {
 };
 
 export const formatPeriod = (start?: string, end?: string, current = false) => {
-  if (!start && !end) return "";
-  if (current && start) return `${start} – now`;
-  if (current) return "now";
+  if (current) return start ? `${start} – now` : "now";
   if (!start) return end ?? "";
   if (!end || start === end) return start;
   return `${start} – ${end}`;
@@ -100,29 +98,15 @@ export const getFeaturedProjects = (data: ResumeData) => {
   }
 
   const byName = new Map(data.projects.map((project) => [project.name, project]));
-  const featuredProjects: Project[] = [];
-  const featuredProjectNames = new Set<string>();
-
-  for (const projectName of configuredProjects) {
+  const featuredProjects = [...new Set(configuredProjects)].map((projectName) => {
     const project = byName.get(projectName);
-
     if (!project) {
       throw new Error(`Unknown featured project: ${projectName}`);
     }
+    return project;
+  });
 
-    if (featuredProjectNames.has(project.name)) {
-      continue;
-    }
-
-    featuredProjects.push(project);
-    featuredProjectNames.add(project.name);
-
-    if (featuredProjects.length === 2) {
-      break;
-    }
-  }
-
-  return featuredProjects;
+  return featuredProjects.slice(0, 2);
 };
 
 const sanitizeSkillGroup = (group: SkillGroup): SkillGroup | null => {

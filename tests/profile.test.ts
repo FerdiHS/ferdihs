@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  formatPeriod,
   getFeaturedProjects,
   type Project,
   type ResumeData,
@@ -38,6 +39,24 @@ const makeResumeData = (overrides: Partial<ResumeData> = {}): ResumeData => ({
     },
   ],
   ...overrides,
+});
+
+test("formatPeriod distinguishes current, missing and historical dates", () => {
+  assert.equal(formatPeriod(undefined, undefined, true), "now");
+  assert.equal(formatPeriod("May 2026", undefined, true), "May 2026 – now");
+  assert.equal(formatPeriod(), "");
+  assert.equal(formatPeriod(undefined, "Jun 2022"), "Jun 2022");
+  assert.equal(formatPeriod("Jun 2022", "Jun 2022"), "Jun 2022");
+  assert.equal(formatPeriod("Jun 2025", "Aug 2025"), "Jun 2025 – Aug 2025");
+});
+
+test("featured projects keep the first two distinct names and validate the entire list", () => {
+  const projects = ["A", "B", "C"].map(makeProject);
+  const select = (...featuredProjects: string[]) =>
+    getFeaturedProjects(makeResumeData({ projects, homepage: { featuredProjects } }));
+
+  assert.deepEqual(select(" B ", "B", "", "A", "C"), [projects[1], projects[0]]);
+  assert.throws(() => select("A", "B", "Unknown"), /Unknown featured project: Unknown/);
 });
 
 test("getFeaturedProjects validates configured projects and falls back only when empty", () => {
